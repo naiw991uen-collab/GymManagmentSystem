@@ -309,6 +309,13 @@ public class SessionService : ISessionService
                 return Result.Fail("Session Not Found");
             }
 
+            var now = DateTime.Now;
+            if (session.StartDate <= now && session.EndDate >= now)
+            {
+                _logger.LogWarning("DeleteSession failed: session {SessionId} is ongoing", Id);
+                return Result.Fail("Cannot delete an ongoing session");
+            }
+
             await _unitOfWork.GetRepository<Session>().DeleteAsync(session);
 
             var result = await _unitOfWork.SaveChangesAsync() > 0;
