@@ -361,3 +361,11 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Deployment / runtime data
+GymManagmentSystem.MVC/appsettings.Production.json
+GymManagmentSystem.MVC/MemberPhotos/*
+!GymManagmentSystem.MVC/MemberPhotos/.gitkeep
+GymManagmentSystem.MVC/Logs/
+publish/
+*.pubxml
+GymPublish.zip

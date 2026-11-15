@@ -321,7 +321,7 @@ public class SessionService : ISessionService
             else
             {
                 _logger.LogError("DeleteSession failed for session {SessionId}: SaveChanges returned 0 rows", Id);
-                return Result.Fail("Member Can not be Deleted");
+                return Result.Fail("Session Can not be Deleted");
             }
         }
         catch(Exception ex)
